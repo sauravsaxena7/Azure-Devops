@@ -1,0 +1,37 @@
+Resource:
+ - Creating virtual machine, database and storage service.
+
+
+USER ---- JIRA create VM ---> azure virtual machine services -> RESOURCE MANAGER ----> CREATING LINUX VM.
+
+ - resource is outcome of azure resource service.
+ - resource request is always go to resource MANAGER
+
+RESOURCE GROUP:
+ - group of resources like : vm, database
+ - Eaisly identify the resource group and their cost.
+ - let's 10 vm, 1 db, 1 storage. 
+ - track billing for resource group.
+ - security
+ - locking for particular resource
+ - you can give access on the basis of role to bunch of users for particular resource group.
+ - Cost monitoring
+ - different environment like: dev qa uat and prod.
+   - if you different account for qa, dev and prod then it's fine.
+   - if not then resorce group will help
+
+VM: 1 X Standard B1s, free service 
+ - 750 hrs of free time for per month
+ - exceeds will charge 0.8168 INR/hr
+ - SSH public key
+ - password
+ - review and create
+ - Download private key and create resource. comes as popup on azure portal.
+ - After creating virtual machine need deployment by azure it's self.
+
+ IAM: Access control management
+  - giving access as per role to bunch of users.
+
+RESOURCE AND RESOURCE GROUP is 1:1.  
+
+

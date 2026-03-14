@@ -1,0 +1,70 @@
+1. Azure CLI.
+
+https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-macos?view=azure-cli-latest
+
+sauravsuman@Sauravs-MacBook-Pro ~ % brew update && brew install azure-cli
+sauravsuman@Sauravs-MacBook-Pro ~ % az version
+/opt/homebrew/Cellar/azure-cli/2.84.0/libexec/lib/python3.13/site-packages/azure/batch/models/_models.py:9067: SyntaxWarning: invalid escape sequence '\ '
+  """The source port ranges to match for the rule. Valid values are '\ *' (for all ports 0 - 65535),
+/opt/homebrew/Cellar/azure-cli/2.84.0/libexec/lib/python3.13/site-packages/azure/batch/models/_models.py:9235: SyntaxWarning: invalid escape sequence '\ '
+  using brackets (for example abc[\ *] would match a file named abc*\ ). Note that both and / are
+{
+  "azure-cli": "2.84.0",
+  "azure-cli-core": "2.84.0",
+  "azure-cli-telemetry": "1.1.0",
+  "extensions": {}
+}
+
+2. Visual Studio Code + extensions:
+
+- Azure Resource, Bicep, Microsoft Terraform (if using), Azure Functions.
+
+3. Bicep (optional but recommended) — for IaC:
+- Bicep is included with recent az CLI, but verify:
+
+sauravsuman@Sauravs-MacBook-Pro ~ % az bicep version || az bicep install
+/opt/homebrew/Cellar/azure-cli/2.84.0/libexec/lib/python3.13/site-packages/azure/mgmt/resource/deploymentstacks/models/_models.py:119: SyntaxWarning: invalid escape sequence '\/'
+  following actions are automatically appended to 'excludedActions': '*\/read' and
+Bicep CLI not found. Install it now by running "az bicep install".
+Installing Bicep CLI v0.41.2...
+The configuration value of bicep.use_binary_from_path has been set to 'false'.
+Successfully installed Bicep CLI to "/Users/sauravsuman/.azure/bin/bicep".
+
+sauravsuman@Sauravs-MacBook-Pro ~ % az bicep version
+
+Bicep CLI version 0.41.2 (3e403ea7c1)
+
+
+4. Terraform (optional):
+- Install from terraform.io and terraform -version.
+- brew tap hashicorp/tap
+- brew install hashicorp/tap/terraform
+
+sauravsuman@Sauravs-MacBook-Pro ~ % brew tap hashicorp/tap
+✔︎ JSON API cask.jws.json                                                                 Downloaded   15.4MB/ 15.4MB
+✔︎ JSON API formula.jws.json                                                              Downloaded   31.9MB/ 31.9MB
+==> Tapping hashicorp/tap
+Cloning into '/opt/homebrew/Library/Taps/hashicorp/homebrew-tap'...
+remote: Enumerating objects: 6432, done.
+remote: Counting objects: 100% (1013/1013), done.
+remote: Compressing objects: 100% (280/280), done.
+remote: Total 6432 (delta 883), reused 735 (delta 733), pack-reused 5419 (from 4)
+Receiving objects: 100% (6432/6432), 1.14 MiB | 4.78 MiB/s, done.
+Resolving deltas: 100% (4616/4616), done.
+Tapped 2 casks and 32 formulae (100 files, 1.6MB).
+
+sauravsuman@Sauravs-MacBook-Pro ~ % brew install hashicorp/tap/terraform
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Fetching downloads for: terraform
+✔︎ Formula terraform (1.14.6)                                                             Verified     28.7MB/ 28.7MB
+==> Installing terraform from hashicorp/tap
+🍺  /opt/homebrew/Cellar/terraform/1.14.6: 5 files, 95.7MB, built in 1 second
+==> Running `brew cleanup terraform`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+sauravsuman@Sauravs-MacBook-Pro ~ % terraform version
+Terraform v1.14.6
+on darwin_arm64
+sauravsuman@Sauravs-MacBook-Pro ~ % 

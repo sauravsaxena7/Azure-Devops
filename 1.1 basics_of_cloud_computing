@@ -1,0 +1,97 @@
+Cloud :
+ - provides infastructure or server for local computer application to be viewed in the world.
+
+Server:TO Run application and processes.
+ - Computer 
+ - it's local storage
+ - CPU
+ - RAM
+
+Your Laptop is also server, but it's advanced and sophiscated or Rich server. Like graphic card
+
+But servers don't have rich server but it has local things which is required for running processes and application on server
+
+If you go 10 years back.
+
+PRIVATE CLOUD:
+Talking about google and yahoo, Dedicated System Administrator team to procure thouse server provided by IBM/HP
+ - let's talk about google, 
+ - gamil, google drive  map and many more
+ - they have multiple server for them
+ - before 10 years back we won't get response in 10 or 15 min, we get in seconds.
+ - Now we are using connected servers
+ - For connecting or procuring those servers, System Administration team is using high speed data transfer cables and high data transfer swithches.
+ - And from there all servers is used to connect with router.
+ - System Administration team is buils these system and placed in some racks in your ward row.
+ - this to be called as server room
+ - Entire setup is called to be DaTA CENTER
+ - Let's Google Data Center.
+ - these wholse racks made up of different server.
+ - if developer needs server to deploy some thing , they can use the whole one server or some part of server.
+ - this whole setup is called to be a private cloud.
+  
+PUBLIC CLOUD:  
+AWS came into the picture.
+ - For goole it's easy to buy thses servers or setup private cloud
+ - these steup needs 24X7 ecectricity supply.
+ - it's easy to buy thosuse server racks from IBM/HP
+ - they have their own System admin team
+ - they need to continiously update the OS on those servers.
+ - Costly process.
+ - company like example.com may be a big or small company but they cannot maintain all these things or handle.
+
+So, Amazon said they build there own data centers across the world.
+ - collection of data center,
+ - company example.com needs 10 servers or VM, they can buy from AWS.
+ - this called to be as public cloud [collection of data center].
+
+ Banking and financial comapany are using private cloud.
+
+ HYBRID CLOUD [private cloud + public cloud like azure]
+
+ MULTI CLOUD [mixture of aws,azure and GCP]
+
+CLOUD COMPUTING:
+ - computing operation or task on cloud.
+
+VIRTUALIZATION:
+ - Bought server from IBM 
+   - 512 GB RAM 
+   - DEV can not use entire server
+   - virtualization comes into picture.
+   - System administrator install a softeware on these server calles Hypervisor
+   - Hypervisor breaks the server logical server , called to be virtual machine.
+
+API:
+ - Application Progammable Interface. 
+
+REGIONS:
+ - Different Data center accross the world , like india, East USA.
+ - IF USA_ES is goes down for an reason then load balancer move traffic from EAST_WEST 
+ - Deploy copies of app in different azure AZure data centere in different reagon and Load balancer splits the Load between the copies.
+
+Scalability:
+ - watching 10 million user on hotstar.
+ - no. user increase dynamically 10 to 50 million users.
+ - auto scaling
+ - automatically increase the virtual machine and deploy.
+ - Horizontal scaling and vertical scaling
+
+Elasticity
+ - auto scaling or dynamic scaling 
+
+High Avaliability:
+ - Avalable most of the time
+ - IRCTC goes down for maintance
+
+DISATER RECOVERY:
+ - If some thing goes wrong or app goes down
+ - store backup data in different regions of data center
+  
+
+
+
+
+
+
+

@@ -1,0 +1,124 @@
+Virtualization:
+ - Done by Hypervisor.
+ - to create VM like 2GB RAM or DYNAMIC Size
+
+Create Virtual Machine.
+ - select resource group
+ - VM name
+ - Region near by you.
+ - Avalabilty option like ZONE 1,2 and 3
+ - we can select multiple zone, Selecting multiple zones will create ON VM per zone.
+ - Security type.
+ - IMAGE impact the billing. go with free ubantu service.
+
+ - VM architecture Arm64 and x64
+ - Run with Azure Spot disount.
+   -  azure not able to use their data center servers for 100 %
+   - so, there are some un-used resorces
+   - so, that resources azure will give it for special dicount.
+   - azure will not gurantee for these resorces.
+   - these resources go down any time.
+   - so, we cannot run production application or workloads on these resources.
+
+ - Select VM Size
+    - purpose
+      - gaming
+      - general
+    - B1s free service eligible. 
+ - go to VM series for more details.
+   - REDIS will deploy on E-series because memoary is optimised.
+   - F-series creating multiple running processed like multithreading and concurrent process.
+   - Ls-series Storage optimized virtual machine for DB like Casendra,MongoDB
+   - N - series GPU enabled virtual machine.
+   - DS2_v2 general purpose 2cpu and 7 gb ram for genaral application is enough.
+- Administrator account
+  - SSH public key recommended
+  - password
+
+- Username
+- SSH public key source: Generate new key pair
+  - let's azure create key pair for us
+  - when you click create button you can downlod that key and acces the VM USING SSH protocol.
+- KEY pair name: first-vm_key
+- Public inbound PORTS : NONE,Allow selected PORTS
+- SELECT inbound ports: SSH(22)
+  - ALL traffic from the internet will be blocked by default. you will able to change inbound port rules in the VM > Networking page.
+-  click create button
+- Download private key and create resource 
+- without private key : you cannot login to azure virtual machine.
+  - An SSh key pair contains both a public key and a private key.
+  - Azure doesn't store the private key.
+  - After the ssh key resource is created, you won't be able to download the private key again.
+Two options for login: 
+   - SSH using private key
+   - pasword.
+   - But we choose SSH. 
+
+ssh -i /Users/saurav.suman/Downloads/first-vm_key.pem username@vmIP
+
+chmod 600 /Users/saurav.suman/Downloads/first-vm_key.pem
+give permission.
+
+After login to VM 
+sudo apt update
+install java
+install jenkins
+
+sudo apt update
+sudo apt install openjdk-17-jre
+
+curl -fsSL https://pkg.jenkins.io/debian/jenkins.io-2023.key | sudo tee \
+  /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+  https://pkg.jenkins.io/debian binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+sudo apt-get update
+sudo apt-get install jenkins
+
+- find all running process on VM
+ps -ef | grep jenkins
+https://ip:8080
+it will not work, on every cloud PORT is blocked by default.
+ - go to VM
+ - go to network setting
+ - you will found :
+   - IN bound port rules:
+     - traffic that comes to your network.
+     - SSH 22 port is open.
+     - if SSH 22 is disabled then you won't able to connect to the azure VM from your terminal.
+     - SSH connection is also a traffic to your VM.
+   - OUTbound port:
+     - traffic going out of your application or VM
+
+ - Click create PORT rule.   
+   - source :
+     - user trying to access vm, whether from internet or organization.
+   - destinaltion:
+     - OWN VM  instance or application.
+     - IP Address, ANY.
+   - service: custom
+   - Destination port ranges: 8080
+   - Protocol: any, TCP, UDP, ICMP
+   - Action: allow, deny
+   - priority: 400
+   - name: AllowAnyCustom8080Inbound
+
+Virtual Machine Scale Sets [VMSS] 
+ - this is called in AWS auto scaline group.
+ - 100, 1000 request is ok 
+ - But 10000 request concurrently and pararallely jenkins stopped.
+ - Azure says don't worry, do some configuration, we will create more instance of VM
+ - As per your request.
+ - when traffic is high it will create more instance as per configuration or request 
+ - when traffi low it will automatically delete the instance
+
+
+
+
+
+
+
+
+ 
+
+
